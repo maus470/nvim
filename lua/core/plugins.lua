@@ -37,6 +37,30 @@ return require('packer').startup(function(use)
   use 'williamboman/mason-lspconfig.nvim'  
   use 'NvChad/nvim-colorizer.lua'
     
+  -- image viewing
+  use({
+    "3rd/image.nvim",
+    config = function()
+      require("image").setup({
+        backend = "kitty", -- or "ueberzug" depending on your terminal
+        integrations = {
+          nvimtree = {
+            enabled = true,
+          },
+        },
+      })
+    end
+  })
+
+  -- tabs
+  use({
+    'akinsho/bufferline.nvim',
+    tag = "*",
+    requires = 'nvim-tree/nvim-web-devicons',
+    config = function()
+      require("bufferline").setup({})
+    end
+  })
   -- My plugins here
   -- use 'foo1/bar1.nvim'
   -- use 'foo2/bar2.nvim'
