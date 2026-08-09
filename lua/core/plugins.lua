@@ -61,6 +61,21 @@ return require('packer').startup(function(use)
       require("bufferline").setup({})
     end
   })
+
+  -- indentation
+  use({
+    'windwp/nvim-autopairs',
+    config = function()
+      require("nvim-autopairs").setup({
+        check_ts = true, -- Enable Treesitter integration
+      })
+    end
+  })
+
+  -- prettier
+  use 'nvim-lua/plenary.nvim' -- Already required by telescope
+  use 'nvimtools/none-ls.nvim'
+  use 'jay-babu/mason-null-ls.nvim'
   -- My plugins here
   -- use 'foo1/bar1.nvim'
   -- use 'foo2/bar2.nvim'
